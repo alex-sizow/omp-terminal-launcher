@@ -1,0 +1,6 @@
+.vscode/**
+.gitignore
+.vscodeignore
+**/*.vsix
+node_modules/**
+resources/*.jpg

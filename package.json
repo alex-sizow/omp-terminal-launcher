@@ -1,0 +1,64 @@
+{
+  "name": "omp-terminal-launcher",
+  "displayName": "OMP Terminal Launcher",
+  "description": "Launch the oh-my-pi (omp) coding agent in the VS Code integrated terminal via a vscode:// URI — from assistants, scripts or automations — with optional attach to existing tmux sessions.",
+  "version": "0.2.0",
+  "publisher": "alex-sizow",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alex-sizow/omp-terminal-launcher.git"
+  },
+  "homepage": "https://github.com/alex-sizow/omp-terminal-launcher#readme",
+  "bugs": {
+    "url": "https://github.com/alex-sizow/omp-terminal-launcher/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "AI"
+  ],
+  "keywords": [
+    "omp",
+    "oh-my-pi",
+    "terminal",
+    "ai",
+    "agent",
+    "uri",
+    "launcher",
+    "tmux"
+  ],
+  "galleryBanner": {
+    "color": "#1a1033",
+    "theme": "dark"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCommand:ompLauncher.attach"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ompLauncher.attach",
+        "title": "OMP: Attach to tmux session"
+      }
+    ],
+    "configuration": {
+      "title": "OMP Terminal Launcher",
+      "properties": {
+        "ompTerminalLauncher.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the omp executable. Leave empty to auto-detect: omp in PATH, then ~/.local/bin/omp, ~/.bun/bin/omp, /usr/local/bin/omp. A leading ~/ is expanded."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package --no-dependencies"
+  }
+}
